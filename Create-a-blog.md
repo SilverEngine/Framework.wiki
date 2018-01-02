@@ -18,6 +18,8 @@
 ```
 
 
+***
+
 ## 2. Create resources and DB
 
 ### 2.1 Resources
@@ -89,6 +91,8 @@ php silver g seed news
 php silver migrate -seed
 ```
 
+***
+
 ## 3 Backend basic
 ### 3.1 Prepare route for dynamical input
 
@@ -122,7 +126,7 @@ class NewsController extends Controller
     {
         // get from browser id via route
         if ($id) {
-            return View::make('news.details')->with('news', News::find($id));
+            return View::make('news.single')->with('news', News::find($id)->fetch());
         } else {
             return View::make('news.all')->with('news', News::all());
         }
@@ -186,7 +190,7 @@ Open file inside App\Views\layouts\master.ghost.php and edit html to you need in
 </html>
 ```
 
-### 4.2 News html
+### 4.2 News html multi
 
 Open file inside App\Views\news\all.ghost.php and edit html to you need in our tutorial we make:
 
@@ -200,6 +204,29 @@ Open file inside App\Views\news\all.ghost.php and edit html to you need in our t
                 <p>{{ $article->short_description }}</p>
              </div>
           #endforeach
+      </div>
+      <div class="col-md-4">
+         {{ include('includes.sidebar') }}
+      </div>
+  </div>
+```
+
+### 4.2 News html single
+
+Open file inside App\Views\news\single.ghost.php and edit html to you need in our tutorial we make:
+
+ ```html 
+
+  <div class="row">
+      <div class="col-md-8">
+             <div class="col-md-12">
+                <h1>{{ $news->title }}</h1>
+                <p>{{ $news->short_description }}</p>
+             </div>
+             <div class="col-md-12">
+               <!-- will be added to next patch  -->
+               {{ component('news.comments') }}
+             </div>
       </div>
       <div class="col-md-4">
          {{ include('includes.sidebar') }}
