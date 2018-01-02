@@ -372,3 +372,47 @@ class NewsController extends Controller
     }
 }
 ```
+
+## 6. Using and working with Helpers
+> For create new helper use command:
+
+ ```php
+php silver g helper SEO
+```
+This will create for you in App\Helpers\SEO.php
+
+
+ ```php
+
+namespace App\Helpers;
+
+/**
+ * seo Helper
+ */
+class seo{
+    public function help()
+    {
+        return "your code";
+    }
+}
+```
+
+## 7. Using and working with facades
+> For create new helper use command:
+
+
+This will create for you in App\Facades\SEO.php
+ ```php
+
+namespace App\Facades;
+
+use Silver\Support\Facade;
+
+class seo extends Facade
+{
+    protected static function getClass()
+    {
+        return 'App\Helpers\seo';
+    }
+}
+```
