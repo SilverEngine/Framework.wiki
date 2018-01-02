@@ -268,3 +268,70 @@ Open file or create inside App\Views\components\comments.ghost.php and edit html
       </div>
   </div>
 ```
+## 5. Adding new posts
+
+### 5.1 Prepare controller for the view
+Open file inside App\Controllers\NewsController.php and edit:
+
+ ```php 
+namespace App\Controllers;
+
+use App\Models\News;
+use Silver\Core\Controller;
+use Silver\Http\View;
+use Silver\Database\Query;
+use Silver\Http\Validator;
+use Silver\Core\Bootstrap\Facades\Request;
+use Silver\Facades\Auth;
+use Silver\Facades\SEO;
+
+/**
+ * News controller
+ */
+class NewsController extends Controller
+{
+    public function get($id = false)
+    {
+        // get from browser id via route
+        if ($id) {
+            return View::make('news.single')->with('news', News::find($id)->fetch());
+        } else {
+            return View::make('news.all')->with('news', News::all());
+        }
+    }
+
+    public function post()
+    {
+        $req = Request::all();
+        
+         $validator = Validator::check($req, [
+            "title" => "min:3|required",
+            "description"    => "min:3",
+        ]);
+
+        if (Validator::pass()) {
+            Query::insert('rooms', [
+                'id_user'      => Auth::me()->id,
+                'title'        => Request::input('title'),
+                'seo_title'    => SEO::url(Request::input('title')),
+                'description'  => Request::input('description'),
+            ])->execute();
+
+            Redirect::to('/admin/news/all');
+        } else {
+            Session::flash('error', $validator);
+            Redirect::to('/admin/news/add');
+        }
+    }
+
+    public function put()
+    {
+        echo 'Methode: put';
+    }
+
+    public function delete()
+    {
+        echo 'Methode: delete';
+    }
+}
+```
