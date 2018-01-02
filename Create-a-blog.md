@@ -48,4 +48,16 @@ php silver g migrations news
 
 >This command will prepare for you new migraion file in Database\Migrations\NewsMigrations.php
 
+### 2.4 Seed (bug to fix - please make manualy)
+> For create new seed use command:
+
+ ```php 
+php silver g seed news
+```
+
+### 2.5 Run migration and seed (bug to fix - please make manualy)
+
+ ```php 
+php silver migrate -seed
+```
 
