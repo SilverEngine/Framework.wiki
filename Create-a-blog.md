@@ -290,6 +290,8 @@ use Silver\Facades\SEO;
  */
 class NewsController extends Controller
 {
+    private $table = 'news';
+
     public function get($id = false)
     {
         // get from browser id via route
@@ -310,7 +312,7 @@ class NewsController extends Controller
         ]);
 
         if (Validator::pass()) {
-            Query::insert('rooms', [
+            Query::insert($this->table, [
                 'id_user'      => Auth::me()->id,
                 'title'        => Request::input('title'),
                 'seo_title'    => SEO::url(Request::input('title')),
@@ -326,12 +328,47 @@ class NewsController extends Controller
 
     public function put()
     {
-        echo 'Methode: put';
+        $validator = Validator::check(Request::all(), [
+            "id"   => "min:1|required",
+            "name" => "min:1|required",
+            "description" => "min:1",
+        ]);
+
+        $req = (object) Request::all();
+
+        if (Validator::pass()) {
+
+            $data = [
+                'title' => $req->title,
+                'description'           => $req->description,
+            ];
+
+            Query::update($this->table, $data)->where('id', $req->id)->execute();
+
+            Redirect::to('/admin/news/all');
+        } else {
+            Session::flash('error', $validator);
+            Redirect::to('/admin/news/add');
+        }
     }
 
     public function delete()
     {
-        echo 'Methode: delete';
+        $validator = Validator::check(Request::all(), [
+            "id"   => "min:1|required",
+        ]);
+
+        $req = (object) Request::all();
+
+        if (Validator::pass()) {
+
+            Query::delete()->from($this->table)->where('id', $req->id)->execute();
+
+            Redirect::to('/admin/news/all');
+        } else {
+            Session::flash('error', $validator);
+            Redirect::to('/admin/news');
+        }
     }
 }
 ```
