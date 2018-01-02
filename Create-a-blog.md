@@ -46,7 +46,23 @@ php silver g model news
 php silver g migrations news
 ```
 
->This command will prepare for you new migraion file in Database\Migrations\NewsMigrations.php
+>This command will prepare for you new migraion file in Database\Migrations\NewsMigrations.php. Please copy this and replace the default layout of the migration file.
+
+ ```php 
+Query::create(static::$table, function($q) {
+            $q->integer('id')->primary()->autoincrement();
+
+            $q->varchar("title", 255);
+            $q->varchar("seo-title", 255);
+            $q->text("short_description")->nullable();
+            $q->text("description")->nullable();
+            $q->integer('active')->default(0);
+
+            $q->datetime("create_at", 255)->default(new Raw('CURRENT_TIMESTAMP'));
+            $q->datetime("update_at", 255)->nullable();
+            $q->datetime("delete_at", 255)->nullable();
+        })->execute();
+```
 
 ### 2.4 Seed (bug to fix - please make manualy)
 > For create new seed use command:
