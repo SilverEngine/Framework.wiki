@@ -233,3 +233,38 @@ Open file inside App\Views\news\single.ghost.php and edit html to you need in ou
       </div>
   </div>
 ```
+
+### 4.3 Including the Sidebar
+
+Open file or create inside App\Views\includes\navbar.ghost.php and edit html to you need in our tutorial we make:
+
+ ```html 
+
+  <ul class="row">
+      <li">
+          <a href="{{ url('/') }}">{{ lang('navbar.home') }}</a>
+      </li>
+      <li">
+          <a href="{{ route:news }}">{{ lang('navbar.news') }}</a>
+      </li>
+  </ul>
+```
+
+### 4.4 components
+Open file or create inside App\Views\components\comments.ghost.php and edit html to you need in our tutorial we make:
+
+ ```html 
+ <div class="row">
+      <div class="col-md-12">
+          #foreach($comments as $comment)
+             <div class="col-md-12">
+                <h3>{{ $comment->username }}</h3>
+                <p>{{ $comment->description }}</p>
+             </div>
+          #endforeach
+      </div>
+      <div class="col-md-12">
+         {{ include('includes.comment_form') }}
+      </div>
+  </div>
+```
