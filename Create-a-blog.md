@@ -89,3 +89,56 @@ php silver g seed news
 php silver migrate -seed
 ```
 
+## 3 Backend basic
+### 3.1 Prepare controller for the view
+
+Open file inside App\Route.php and edit:
+ ```php 
+// Route for News controller.
+Route::get('/news/{id?}', 'News@get', 'unguard');
+```
+> unguard is by default Middleware to allow guest view the page
+> {id?} => get dinamical parameter from url.  
+> ?  => escape what is after that
+
+
+Open file inside App\Controllers\NewsController.php and edit:
+
+ ```php 
+namespace App\Controllers;
+
+use App\Models\News;
+use Silver\Core\Controller;
+use Silver\Http\View;
+
+/**
+ * News controller
+ */
+class NewsController extends Controller
+{
+    public function get($id = false)
+    {
+        // get from browser id via route
+        if ($id) {
+            return View::make('news.details')->with('news', News::find($id));
+        } else {
+            return View::make('news.all')->with('news', News::all());
+        }
+    }
+
+    public function post()
+    {
+        echo 'Methode: post';
+    }
+
+    public function put()
+    {
+        echo 'Methode: put';
+    }
+
+    public function delete()
+    {
+        echo 'Methode: delete';
+    }
+}
+```
