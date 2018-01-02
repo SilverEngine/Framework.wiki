@@ -49,7 +49,7 @@ php silver g migrations news
 >This command will prepare for you new migraion file in Database\Migrations\NewsMigrations.php. Please copy this and replace the default layout of the migration file.
 
  ```php 
-Query::create(static::$table, function($q) {
+       Query::create(static::$table, function($q) {
             $q->integer('id')->primary()->autoincrement();
 
             $q->varchar("title", 255);
@@ -69,6 +69,18 @@ Query::create(static::$table, function($q) {
 
  ```php 
 php silver g seed news
+```
+
+>This command will prepare for you new seed file in Database\Seed\NewsSeed.php. Please copy this and replace the default layout of the seed file.
+
+ ```php 
+        Seed::insert(static::$table, [
+            'title'             => 'My first blog post',
+            'seo_title'         => 'my-first-blog-post',
+            'short_description' => 'it works!',
+            'description'       => 'My first post works!',
+            'active'            => 1,
+        ])->execute();
 ```
 
 ### 2.5 Run migration and seed (bug to fix - please make manualy)
