@@ -90,18 +90,20 @@ php silver migrate -seed
 ```
 
 ## 3 Backend basic
-### 3.1 Prepare controller for the view
+### 3.1 Prepare route for dynamical input
 
 Open file inside App\Route.php and edit:
  ```php 
 // Route for News controller.
 Route::get('/news/{id?}', 'News@get', 'unguard');
 ```
-> unguard is by default Middleware to allow guest view the page
-> {id?} => get dinamical parameter from url.  
-> ?  => escape what is after that
+> unguard is by default Middleware to allow guest view the page.
 
+> {id?} => get dynamical parameter from url.  
 
+> ?  => Escape string/segments after that parameter.
+
+### 3.2 Prepare controller for the view
 Open file inside App\Controllers\NewsController.php and edit:
 
  ```php 
@@ -141,4 +143,66 @@ class NewsController extends Controller
         echo 'Methode: delete';
     }
 }
+```
+
+### 3.2 Prepare model
+Open file inside App\Models\News.php and edit:
+
+ ```php 
+class News extends Model
+{
+
+    protected $table = 'news';
+    
+    protected $hidden = [];
+}
+```
+
+## 4 Make view
+### 4.1 Master layout with Ghost Template engine
+
+Open file inside App\Views\layouts\master.ghost.php and edit html to you need in our tutorial we make simple bootstrap theme:
+
+ ```html 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>{{ lang('master.title') ?: 'SilverEngine - blog'}}</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css">
+  <link rel="stylesheet" href="{{ asset('css/theme-style.css') }}">
+</head>
+<body>
+
+  <div class="container">
+     #block(content)
+  </div>
+
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.0/jquery.min.js"></script>
+  <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>
+  <script src="{{ asset('js/app.js') }}"></script>
+</body>
+</html>
+```
+
+### 4.2 News html
+
+Open file inside App\Views\news\all.ghost.php and edit html to you need in our tutorial we make:
+
+ ```html 
+
+  <div class="row">
+      <div class="col-md-8">
+          #foreach($news as $article)
+             <div class="col-md-12">
+                <h1>{{ $article->title }}</h1>
+                <p>{{ $article->short_description }}</p>
+             </div>
+          #endforeach
+      </div>
+      <div class="col-md-4">
+         {{ include('includes.sidebar') }}
+      </div>
+  </div>
 ```
