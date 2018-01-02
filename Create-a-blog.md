@@ -39,7 +39,7 @@ php silver g model news
 
 >This command will prepare for you new model called App\Models\News.php
 
-### 2.3 Migrations
+### 2.3 Migrations (bug to fix - please make manualy)
 > For create new migration use command:
 
  ```php 
