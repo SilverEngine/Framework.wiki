@@ -55,7 +55,7 @@ php silver g migrations news
             $q->integer('id')->primary()->autoincrement();
 
             $q->varchar("title", 255);
-            $q->varchar("seo-title", 255);
+            $q->varchar("seo_title", 255);
             $q->text("short_description")->nullable();
             $q->text("description")->nullable();
             $q->integer('active')->default(0);
