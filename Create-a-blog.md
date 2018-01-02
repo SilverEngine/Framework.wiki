@@ -386,10 +386,7 @@ This will create for you in App\Helpers\SEO.php
 
 namespace App\Helpers;
 
-/**
- * seo Helper
- */
-class seo{
+class SEO {
     public function help()
     {
         return "your code";
@@ -408,11 +405,11 @@ namespace App\Facades;
 
 use Silver\Support\Facade;
 
-class seo extends Facade
+class SEO extends Facade
 {
     protected static function getClass()
     {
-        return 'App\Helpers\seo';
+        return 'App\Helpers\SEO';
     }
 }
 ```
