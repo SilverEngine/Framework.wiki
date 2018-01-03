@@ -1,4 +1,4 @@
-#+title: Query class
+#+title: Query class ReflectORM for SilverEngine Framework
 #+author: Matija
 #+email: obidm@gmx.com
 #+PROPERTY: header-args:php :session *php*
