@@ -29,6 +29,8 @@
 
 ## Routes
 
+> ```phpRoute legend:  Route :: [methode] ('[url]','[controller @ method]', '[RouteName]'. '[middlewares]');```
+
 ### GET
 ```php
   Route::get('/', 'Welcome@get', 'home');
