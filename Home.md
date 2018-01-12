@@ -12,7 +12,7 @@
 ## Tutorial how to use ReflectORM  (SilverEngine ORM)
 > We prepare simple tutorial how to work with SilverEngine  [ReflectORM](https://github.com/SilverEngine/Framework/wiki/ReflectORM)
 
-## Tutorial how to use ReflectORM  (SilverEngine ORM)
+## Tutorial how to use Ghost TE (Ghost template engine)
 > Our brand new Template engine - tutorials still WIP  [How to work with Ghost template engine](https://github.com/SilverEngine/Framework/wiki/Working-with-ghost)
 
 
