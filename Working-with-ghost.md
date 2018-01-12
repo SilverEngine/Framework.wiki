@@ -61,8 +61,9 @@
 
 #set(content)
 
+   {{ include('includes.navbar') }}
    Welcome to SilverEngine
-
+   <!-- {{ component('comments') }} -->
 #end
 ```
 
