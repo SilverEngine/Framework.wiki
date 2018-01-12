@@ -24,7 +24,7 @@
 {{ ndd($test) }}
 ```
 
-### statments
+### Statments
 > if
 > if else
 > else
@@ -39,7 +39,7 @@
 #endif
 ```
 
-## loops
+## Loops
 ```php 
 #foreach($item as $row) 
   {{ $row->id }}
@@ -69,7 +69,7 @@
 
 ## Extend layouts
 
-> App\Views\extends\master.ghost.php
+> App\Views\extends\master.ghost.tpl
 
 ```html
 <!DOCTYPE html>
@@ -86,3 +86,33 @@
 </html>
 ```
 
+## Includes
+
+> App\Views\...\sidebar.ghost.tpl
+
+```html
+<div class="sidebar">
+   <ul>
+      <li><a href="#">Home</a></li>
+   </ul>
+</div>
+```
+
+## Components
+
+Components provide direct access to the model on dynamical way  in controller use 
+```php 
+View::make('...')->withComponent('name');
+```
+
+> App\Views\components\comments.ghost.tpl
+
+```html
+<div class="comments">
+   <ul>
+      #foreach($example as $data) 
+        <li>{{ $data->title }}</li>
+      #endforeach
+   </ul>
+</div>
+```
