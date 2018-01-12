@@ -12,6 +12,15 @@
 ```php 
 <a href="{{ url('/home') }}"></a>
 ```
+> lang
+```php 
+{{ lang('master.title') }}
+```
+
+> or
+```php 
+{{ $data->title ?: 'empty' }}
+```
 
 ### Debug
 > dump and die
