@@ -1,4 +1,14 @@
 # Welcome to the Framework wiki!
+
+## Download and setup
+
+> 1. Download master version 1.0.3 [Download now](https://github.com/SilverEngine/Framework/releases/tag/1.0.3)
+> 2. Setup host configuration for webserver  apache2 or nginix and point to  public/ directory
+> 3. Run composer update
+
+## Tutorial how to create a blog
+> We prepare simple tutorial how to work with SilverEngine  [How to create a blog](https://github.com/SilverEngine/Framework/wiki/Create-a-blog)
+
 ## CLI commands
 
 ### Create
