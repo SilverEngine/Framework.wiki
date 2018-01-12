@@ -1,4 +1,56 @@
 # Ghost Template engine 
+```php
+```
+## Functions
+
+### Helpers
+> Route
+```php 
+<a href="{{ route('home') }}"></a>
+```
+> url
+```php 
+<a href="{{ url('/home') }}"></a>
+```
+
+### Debug
+> dump and die
+```php 
+{{ dd($test) }}
+```
+
+> not dump and die
+```php 
+{{ ndd($test) }}
+```
+
+### statments
+> if
+> if else
+> else
+
+
+> example
+```php 
+#if(true)
+<p>is true</p>
+#else
+<p>is not true</p>
+#endif
+```
+
+## loops
+```php 
+#foreach($item as $row) 
+  {{ $row->id }}
+#endforeach 
+```
+
+```php 
+#for($i=0; $i <= 10; $i++)  
+ ... your code here ...
+#endfor 
+```
 
 ## Caller files
 
