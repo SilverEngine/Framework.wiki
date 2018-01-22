@@ -156,7 +156,7 @@ Open file inside App\Models\News.php and edit:
 class News extends Model
 {
 
-    protected $table = 'news';
+    protected $_table = 'news';
     
     protected $hidden = [];
 }
