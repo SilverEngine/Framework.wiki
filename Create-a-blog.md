@@ -26,6 +26,15 @@
 > Open console window inside your project and type: 
 
  ```php 
+php silver g resources news
+
+```
+------- OR -------- 
+
+### 2.1 Create controller
+> Open console window inside your project and type: 
+
+ ```php 
 php silver g controller news
 
 ```
